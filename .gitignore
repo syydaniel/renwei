@@ -1,0 +1,13 @@
+# 本机配置和个人内容，不进仓库
+config.json
+/我的表达库.md
+reference/我的多音字.md
+private_words*
+local/
+# 念稿版、统计输出
+*_念稿版.txt
+*.json.out
+# 缓存
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,13 @@
+{
+  "_说明": "复制一份改名为 config.json 再改，config.json 不进仓库。以下划线开头的键只是说明，脚本不读。",
+  "banned_words": [],
+  "_banned_words": "你自己不想在公开文案里出现的字词，出现一次就报。默认是空的。",
+  "allow_words": [],
+  "_allow_words": "套话检查默认报「最后」「首先」（作者自己的习惯）。想放开，就写 [\"最后\", \"首先\"]。",
+  "catchphrases": [],
+  "_catchphrases": "跨期查重时额外要盯的口头禅，比如你自己常说的话。",
+  "never_say": [],
+  "_never_say": "规矩里不用的说法，出现一次就报。「你猜怎么着」已经内置。",
+  "expression_library": "我的表达库.md",
+  "_expression_library": "log_fix.py 默认写到哪个文件。相对路径从你运行命令的文件夹算。"
+}
