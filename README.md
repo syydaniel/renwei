@@ -1,17 +1,17 @@
 # 人味 renwei
 
 <!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-light.svg" width="100%" alt="人味：查出稿子里的 AI 味，改回你自己的话"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-light.svg" width="100%" alt="人味：帮你把口播稿里的 AI 腔改掉"></picture>
 <!-- /series:head -->
 
-**给中文口播稿去 AI 味。不是一张禁用词表，是一套改稿的流程。**
+帮你把中文口播稿里的 AI 腔改掉。它会带着你一步步改稿，也会把你自己的说法记下来，下次接着用。
 
-这个技能来自一个人用 AI 写了一个多月 B 站口播稿的真实改稿记录。一路改下来，得出两个结论：
+我用 AI 写了一个多月 B 站口播稿，这个技能是从那段时间的改稿记录里整理出来的。体会最深的有两点：
 
-1. **逻辑这一层，AI 记不住，只能靠你自己。** 用词、句子的毛病，告诉 AI 一次，它基本就不再犯；整篇的逻辑，从第一期说到最近一期，几乎每期都要再说一遍。所以动笔前，你先定一句话主张和因果链。
-2. **每次觉得哪句像 AI，就用自己的话重说一遍，让 AI 记下来。** AI 味说到底是熟悉感，是离「你自己的说话方式」有多远。所以要攒的是你自己的表达库，不是背一张通用的禁用词表。
+1. 用词和句子的毛病，告诉 AI 一次，它基本就不再犯。整篇的逻辑它记不住，从第一期到最近一期，几乎每期都要再说一遍。所以动笔之前，你要先想好这期的一句话主张，还有前后的因果。
+2. 觉得哪句像 AI 写的，就用自己的话重说一遍，让 AI 记下来。一句话听着像 AI，多半是因为同样的说法大家见得太多了。通用的禁用词表用处有限，攒一份你自己的表达库更管用。
 
-它管的是**写给耳朵听的口播稿**：除了文案，还管克隆声音的多音字、气口，以及配乐和音效。
+它主要用来改口播稿。克隆声音的多音字和气口、配乐、音效，里面也有对应的办法。
 
 <!-- series:card 由 syydaniel/skills 生成，请到那边改 -->
 | 一眼看懂 | |
@@ -24,13 +24,13 @@
 | 哪里要你点头 | 先问清一句话主张和因果链，再动笔改 |
 | 看视频 | [一个视频讲清楚 AI 味到底是什么](https://www.bilibili.com/video/BV1gf12zEEhs/) |
 
-装它，或者更新它（已经装过的会更新到最新，你自己的配置不会动）：
+装它，或者更新它（装过的会更新到最新版，你的配置不会动）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- renwei
 ```
 
-<sub>**Renwei.** Finds the AI-sounding parts of a Chinese voice-over script and rewrites them in your own words. Needs: Python 3.9+, nothing else. Runs on: Any.</sub>
+<sub>**Renwei.** Edits AI-sounding phrasing out of Chinese voice-over scripts. Needs: Python 3.9+, nothing else. Runs on: Any.</sub>
 <!-- /series:card -->
 
 ## 安装
@@ -86,7 +86,7 @@ python3 scripts/log_fix.py --orig "原句" --mine "我的说法" --why "单字�
 | 跨期 | 同一个口头禅在几期里都出现 | 提示 |
 | 套话 | 空词、套话、「不是 A 而是 B」、破折号、四字词扎堆…… | **必须清到 0** |
 
-机器查得出的只是一部分。单字动词用的是一张词表，不是分词器，会漏也会误报；段落那一项只看字面上的重合，判断不了推理。最后拍板的是你自己的耳朵。
+机器查得出的只是一部分。单字动词用的是一张词表，不是分词器，会漏也会误报；段落那一项只看字面上的重合，判断不了推理。最后还是要你自己念一遍、听一遍。
 
 ## 文件
 
@@ -121,7 +121,7 @@ renwei/
 
 - 例句都来自作者自己的稿子：AI 写的初稿，和作者改完、已经发布的版本。
 - 真人和 AI 的对比，来自作者的一项研究：34 个知识区账号的 102 篇真人口播，对照 AI 照同一份提纲写的稿子。仓库里只有统计数字，没有任何真人原稿。
-- 局限：打分器只学过 Claude Opus 裸写的稿子；研究里的盲测结果没有回来，所以**不能说人分不出来**。详见 `reference/真人对AI数据.md`。
+- 局限：打分器只学过 Claude Opus 裸写的稿子；研究里的盲测结果还没有收回来，所以人到底能不能分出来，现在没有结论。详见 `reference/真人对AI数据.md`。
 
 ## 和作者其他技能的关系
 
