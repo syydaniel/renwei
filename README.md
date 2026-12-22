@@ -1,5 +1,9 @@
 # 人味 renwei
 
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/renwei-light.svg" width="100%" alt="人味：查出稿子里的 AI 味，改回你自己的话"></picture>
+<!-- /series:head -->
+
 **给中文口播稿去 AI 味。不是一张禁用词表，是一套改稿的流程。**
 
 这个技能来自一个人用 AI 写了一个多月 B 站口播稿的真实改稿记录。一路改下来，得出两个结论：
@@ -8,6 +12,26 @@
 2. **每次觉得哪句像 AI，就用自己的话重说一遍，让 AI 记下来。** AI 味说到底是熟悉感，是离「你自己的说话方式」有多远。所以要攒的是你自己的表达库，不是背一张通用的禁用词表。
 
 它管的是**写给耳朵听的口播稿**：除了文案，还管克隆声音的多音字、气口，以及配乐和音效。
+
+<!-- series:card 由 syydaniel/skills 生成，请到那边改 -->
+| 一眼看懂 | |
+| --- | --- |
+| 什么时候用 | 稿子写好了，念出来却不像自己说的话 |
+| 什么时候用别的 | 要的是克隆声音、配音，用[开口](https://github.com/syydaniel/kaikou)；想从写稿一路做到出片，用[剧组](https://github.com/syydaniel/juzu) |
+| 装好以后这样说 | 「用人味帮我改这篇口播稿」 |
+| 要准备什么 | Python 3.9 以上，不用装别的 |
+| 什么电脑 | 都行 |
+| 哪里要你点头 | 先问清一句话主张和因果链，再动笔改 |
+| 看视频 | [一个视频讲清楚 AI 味到底是什么](https://www.bilibili.com/video/BV1gf12zEEhs/) |
+
+装它，或者更新它（已经装过的会更新到最新，你自己的配置不会动）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- renwei
+```
+
+<sub>**Renwei.** Finds the AI-sounding parts of a Chinese voice-over script and rewrites them in your own words. Needs: Python 3.9+, nothing else. Runs on: Any.</sub>
+<!-- /series:card -->
 
 ## 安装
 
@@ -104,6 +128,15 @@ renwei/
 - 套话检查 `flavor.py` 原样来自作者的剧组技能（juzu），规则一条没放宽。
 - 导出检查 `export_clean.py` 来自作者的套娃技能（taowa）。
 - 克隆声音的录音和挑选，作者另有「开口」技能（kaikou），这里只讲和 AI 味有关的部分。
+
+<!-- series:foot 由 syydaniel/skills 生成，请到那边改 -->
+## 搭着用
+
+- **[开口](https://github.com/syydaniel/kaikou)**：稿子改顺了，再用开口配成你自己的声音。
+- **[剧组](https://github.com/syydaniel/juzu)**：剧组写稿那一步用的套话检查，和这里是同一份。
+
+<sub>同系列：写稿和声音 人味 · [开口](https://github.com/syydaniel/kaikou) · [声音克隆傻瓜包](https://github.com/syydaniel/shaguokelong-qwen-tts)；画面 [卡字](https://github.com/syydaniel/kazi) · [真实感开关](https://github.com/syydaniel/zhenshi-kaiguan) · [小卡](https://github.com/syydaniel/xiaoka)；音乐和卡点 [曲风环游](https://github.com/syydaniel/qufeng-huanyou) · [地理线作曲](https://github.com/syydaniel/dilixian-zuoqu) · [人脸对齐快剪](https://github.com/syydaniel/face-aligned-montage)；整条流程 [套娃](https://github.com/syydaniel/taowa) · [剧组](https://github.com/syydaniel/juzu) · [对话变技能](https://github.com/syydaniel/duihua-bian-jineng)。拿不准用哪个，看[怎么选](https://github.com/syydaniel/skills#怎么选)。</sub>
+<!-- /series:foot -->
 
 ## 许可
 
