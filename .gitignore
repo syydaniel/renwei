@@ -7,6 +7,8 @@ local/
 # 念稿版、统计输出
 *_念稿版.txt
 *.json.out
+# export_clean.py 在导出的文件夹里留的清单
+.导出清单.json
 # 缓存
 __pycache__/
 *.pyc

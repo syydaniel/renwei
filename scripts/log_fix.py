@@ -53,10 +53,21 @@ def rows(text):
     return out
 
 
+def add_row(text, row):
+    """接在条目那张表的最后一行后面（表后面可能还有「我的规则」）；找不到表头就接在文件末尾。"""
+    lines = text.rstrip('\n').split('\n')
+    k = next((i for i, l in enumerate(lines) if re.match(r'\|\s*原句\s*\|', l)), len(lines) - 1)
+    while k + 1 < len(lines) and lines[k + 1].startswith('|'):
+        k += 1
+    return '\n'.join(lines[:k + 1] + [row] + lines[k + 1:]) + '\n'
+
+
 def stats(lib):
     items = rows(lib.read_text(encoding='utf-8')) if lib.exists() else []
+    demo = sum(r['日期'] == '示例' for r in items)      # 模板自带的示例不算你的
+    items = [r for r in items if r['日期'] != '示例']
     c = Counter(r['类别'] for r in items)
-    lines = [f'表达库：{lib.name}，共 {len(items)} 条']
+    lines = [f'表达库：{lib.name}，共 {len(items)} 条' + (f'（另有 {demo} 条示例，不算在内）' if demo else '')]
     for cat in CATS + sorted(k for k in c if k not in CATS):
         if c.get(cat):
             lines.append(f'  {cat:4s} {c[cat]:3d}  ' + '■' * c[cat])
@@ -102,7 +113,7 @@ def main():
     if row in text:
         print('这一条已经记过了，没有重复写')
     else:
-        lib.write_text(text.rstrip('\n') + '\n' + row + '\n', encoding='utf-8')
+        lib.write_text(add_row(text, row), encoding='utf-8')
         print(f'记下了：{cell(a.orig)} → {cell(a.mine)}（{a.cat}）')
     print('\n'.join(stats(lib)))
 

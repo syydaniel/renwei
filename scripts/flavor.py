@@ -1,7 +1,7 @@
 """AI 套话检查：逐句找模板句式、空词和套话，有问题退出码是 1。
 
 用法：
-  python3 scripts/copy/flavor.py vo/草稿.txt [更多文件…] [--strict]
+  python3 scripts/flavor.py vo/草稿.txt [更多文件…] [--strict]
 
 输入可以是「键|文本」一行一句的稿子、vo/lines.py，或者纯文本。【…】里的备注不查。
 有问题的句子打出键、问题和原句，末尾一行是总数。一处都没有，退出码是 0；有，就是 1。
